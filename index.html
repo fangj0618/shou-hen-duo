@@ -34,6 +34,7 @@ ul{list-style:none;margin:4px 0;padding:0}li{display:flex;align-items:center;gap
 #more{width:100%;text-decoration:underline}.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.foot button{border:1px solid var(--line)}
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#0008}dialog input{display:block;width:100%;margin-top:12px;background:transparent;border:1px solid var(--line);padding:0 12px}dialog p{font-size:14px;color:var(--dim);margin:8px 0 0}#gs{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);font-weight:700;min-height:50px}.two{display:flex;justify-content:space-between;margin-top:6px}.two button{text-decoration:underline}
 #toast{position:fixed;inset:auto 16px 24px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px}#undo{font-weight:700;text-decoration:underline}
+footer{text-align:center;color:var(--dim);font:italic 15px/1.5 Baskerville,"Times New Roman",serif;letter-spacing:.04em;padding:8px 16px 28px}footer span{font:12px "Apple Color Emoji",sans-serif;letter-spacing:0}
 </style></head><body>
 <header><div class="in"><h1>瘦很多</h1><form id="f" autocomplete="off">
 <div class="kg"><button type="button" id="dn" aria-label="減 0.05 公斤">−</button><input id="kg" class="num" inputmode="decimal" maxlength="6" placeholder="0.00" aria-label="體重（公斤）"><button type="button" id="up" aria-label="加 0.05 公斤">＋</button></div><p id="unit">公斤</p>
@@ -45,7 +46,7 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:m
 <p id="read"></p><svg id="chart" role="img"></svg>
 <div class="sec"><h2>紀錄</h2><ul id="list"></ul><button id="more" hidden>顯示更多</button></div></div>
 <p id="empty">還沒有紀錄。在上面輸入體重，記下第一天。</p>
-<div class="sec"><h2>備份</h2><p id="last"></p><p>紀錄只存在這支手機。換手機、刪掉主畫面圖示或清除瀏覽器資料前，請先備份。</p><div class="foot"><button id="bak">備份</button><button id="res">還原</button><button id="csv">匯出表格（CSV）</button></div><input id="file" type="file" accept=".json,application/json" hidden></div></main>
+<div class="sec"><h2>備份</h2><p id="last"></p><p>紀錄只存在這支手機。換手機、刪掉主畫面圖示或清除瀏覽器資料前，請先備份。</p><div class="foot"><button id="bak">備份</button><button id="res">還原</button><button id="csv">匯出表格（CSV）</button></div><input id="file" type="file" accept=".json,application/json" hidden></div></main><footer>powered by FJ with <span>❤️</span></footer>
 <dialog id="gd" aria-labelledby="gt"><form id="gf" autocomplete="off"><h2 id="gt">目標體重（選填）</h2><input id="gi" inputmode="decimal" maxlength="6" placeholder="公斤" aria-label="目標體重（公斤）"><p id="ge" role="alert"></p><button id="gs">儲存</button><div class="two"><button type="button" id="gx">取消</button><button type="button" id="gk">移除目標</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">復原</button></div>
 <script>
